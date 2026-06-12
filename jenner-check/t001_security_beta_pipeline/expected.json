@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-06-12T01:27:40.181886Z",
+  "_captured_run_id": "r_019eb96e3c067473a12c554df6d8c4f5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC SQL",
+    "NOTE: PROC SQL statement used.",
+    "NOTE: PROC REG data=DailyStockData1",
+    "NOTE: PROC REG: processed 3 job(s) in batch",
+    "NOTE: PROC REG ODS Graphics generated."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

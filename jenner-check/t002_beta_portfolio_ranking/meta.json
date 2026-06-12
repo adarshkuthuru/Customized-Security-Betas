@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_beta_portfolio_ranking",
+  "source_file": "Security betas 2017-05-29.sas",
+  "source_blob_sha": "b0d0e104c2f5341935b80d023d3226164f5f8304",
+  "source_commit": "66417b14a0c52e888fe9fe3e0154f5ac5d4a054b",
+  "tier": "real_data",
+  "notes": "Portfolio construction from beta estimates: PROC RANK into 5 portfolios, average portfolio betas via PROC SQL, PROC MEANS and PROC FREQ summary. Uses mock 20-security, 2-month beta dataset. Simplified to remove PROC SQL year()/month() date functions (Jenner gap - DataFusion doesn't support those functions in SQL)."
+}

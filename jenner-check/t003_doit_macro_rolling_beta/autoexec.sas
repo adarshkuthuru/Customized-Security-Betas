@@ -1,0 +1,79 @@
+options obs=100;
+
+/* Mock Fama-French daily factors for rolling beta macro */
+data ff;
+    input date :date9. mkt_rf smb hml rf;
+    format date date9.;
+    datalines;
+01JAN1976 0.005  0.002  0.001  0.0002
+02JAN1976 -0.003 0.001 -0.001  0.0002
+05JAN1976 0.007  0.003  0.002  0.0002
+06JAN1976 -0.002 -0.001 0.001  0.0002
+07JAN1976 0.004  0.002  0.001  0.0002
+08JAN1976 -0.001 0.001  0.000  0.0002
+09JAN1976 0.003 -0.001  0.002  0.0002
+12JAN1976 0.006  0.002  0.001  0.0002
+13JAN1976 -0.004 0.001 -0.002  0.0002
+14JAN1976 0.002  0.000  0.001  0.0002
+15JAN1976 -0.003 -0.002  0.000 0.0002
+16JAN1976 0.005  0.001  0.001  0.0002
+19JAN1976 0.001  0.000  0.002  0.0002
+20JAN1976 -0.002 0.001  0.000  0.0002
+21JAN1976 0.004  0.002  0.001  0.0002
+22JAN1976 -0.006 -0.001 -0.001 0.0002
+23JAN1976 0.003  0.000  0.002  0.0002
+26JAN1976 0.002  0.001  0.000  0.0002
+27JAN1976 -0.001 0.000  0.001  0.0002
+28JAN1976 0.005  0.002  0.001  0.0002
+29JAN1976 0.001  0.001  0.000  0.0002
+30JAN1976 -0.003 -0.001  0.001 0.0002
+;
+run;
+
+data ff;
+    set ff;
+    date1 = date;
+run;
+
+/* Mock daily stock returns for 2 securities across 2 months */
+data Dailystockdata;
+    input permno date :date9. ret;
+    format date date9.;
+    datalines;
+10001 01JAN1976 0.006
+10001 02JAN1976 -0.004
+10001 05JAN1976 0.008
+10001 06JAN1976 -0.002
+10001 07JAN1976 0.005
+10001 08JAN1976 -0.001
+10001 09JAN1976 0.003
+10001 12JAN1976 0.007
+10001 13JAN1976 -0.005
+10001 14JAN1976 0.002
+10002 01JAN1976 0.012
+10002 02JAN1976 -0.007
+10002 05JAN1976 0.015
+10002 06JAN1976 -0.004
+10002 07JAN1976 0.009
+10002 08JAN1976 -0.002
+10002 09JAN1976 0.006
+10002 12JAN1976 0.013
+10002 13JAN1976 -0.009
+10002 14JAN1976 0.004
+;
+run;
+
+/* Monthly observation list for macro loop */
+data Monthlydata;
+    input permno date :date9. past6mdate1 :date9. date1;
+    format date date9. past6mdate1 date9.;
+    datalines;
+10001 30JAN1976 01JUL1975 5876
+10002 30JAN1976 01JUL1975 5876
+;
+run;
+
+data Monthlydata;
+    set Monthlydata;
+    nrow = _N_;
+run;

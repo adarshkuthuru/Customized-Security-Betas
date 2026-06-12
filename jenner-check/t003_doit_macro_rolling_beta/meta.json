@@ -1,0 +1,8 @@
+{
+  "bundle": "t003_doit_macro_rolling_beta",
+  "source_file": "Security betas with macros 2017-05-26.sas",
+  "source_blob_sha": "916f2118fffe01c90678ba2c182b034d3ace4eaa",
+  "source_commit": "66417b14a0c52e888fe9fe3e0154f5ac5d4a054b",
+  "tier": "real_data",
+  "notes": "The %doit macro loop from the macro-based script: iterates over monthly observations, extracts each security's trailing 6-month daily returns, merges with FF factors, estimates market beta via PROC REG. Mock data for 2 securities (permno 10001, 10002) over Jan 1976."
+}

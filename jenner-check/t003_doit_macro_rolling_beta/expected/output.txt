@@ -1,0 +1,6 @@
+                                         Rolling Market Betas from %doit Macro                                          
+
+PERMNO   STAT    BETA
+10001   PARMS  1.1827
+10002   PARMS  2.2063
+

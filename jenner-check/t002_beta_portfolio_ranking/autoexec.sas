@@ -1,0 +1,69 @@
+options obs=100;
+
+/* Mock beta dataset - final output from a beta estimation step
+   Simulates the 'final' dataset from Security betas 2017-05-29.sas */
+data final;
+  input permno endmonth :date9. beta;
+  format endmonth date9.;
+  datalines;
+10001 31JAN1976  1.18
+10002 31JAN1976  2.21
+10003 31JAN1976  0.28
+10004 31JAN1976  0.95
+10005 31JAN1976  1.55
+10006 31JAN1976  0.67
+10007 31JAN1976  1.88
+10008 31JAN1976  0.42
+10009 31JAN1976  1.32
+10010 31JAN1976  0.73
+10011 29FEB1976  0.85
+10012 29FEB1976  1.45
+10013 29FEB1976  0.33
+10014 29FEB1976  1.92
+10015 29FEB1976  1.12
+10016 29FEB1976  0.58
+10017 29FEB1976  2.05
+10018 29FEB1976  0.77
+10019 29FEB1976  1.63
+10020 29FEB1976  0.94
+;
+run;
+
+/* Mock monthly returns */
+data Monthlyreturns;
+  input permno endmonth :date9. monthlyret;
+  format endmonth date9.;
+  datalines;
+10001 29FEB1976  0.031
+10002 29FEB1976  0.058
+10003 29FEB1976  0.007
+10004 29FEB1976  0.024
+10005 29FEB1976  0.041
+10006 29FEB1976  0.015
+10007 29FEB1976  0.049
+10008 29FEB1976  0.011
+10009 29FEB1976  0.035
+10010 29FEB1976  0.019
+10011 31MAR1976  0.022
+10012 31MAR1976  0.038
+10013 31MAR1976  0.008
+10014 31MAR1976  0.051
+10015 31MAR1976  0.029
+10016 31MAR1976  0.013
+10017 31MAR1976  0.055
+10018 31MAR1976  0.020
+10019 31MAR1976  0.043
+10020 31MAR1976  0.027
+;
+run;
+
+/* Mock monthly FF risk-free rate */
+data ff1;
+  input endmonth :date9. monthlyrf;
+  format endmonth date9.;
+  datalines;
+31JAN1976  0.0045
+29FEB1976  0.0042
+31MAR1976  0.0048
+;
+run;

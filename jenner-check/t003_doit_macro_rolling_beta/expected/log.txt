@@ -1,0 +1,166 @@
+Jenner 0.1.0 (Unlicensed - limited to 100 observations)
+Get a license at https://jenneranalytics.com/license
+
+NOTE: Option OBS changed to 100.
+NOTE: DATA ff
+
+NOTE: Processing inline DATALINES (22 lines)
+
+NOTE: Read 22 rows from DATALINES.
+NOTE: Wrote ff (22 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ff
+
+
+NOTE: Read 22 rows from ff.
+NOTE: Wrote ff (22 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Dailystockdata
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote Dailystockdata (20 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Monthlydata
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: Read 2 rows from DATALINES.
+NOTE: Wrote Monthlydata (2 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Monthlydata
+
+
+NOTE: Read 2 rows from Monthlydata.
+NOTE: Wrote Monthlydata (2 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Macro variable MON = 2
+NOTE: PROC SQL statement used.
+SYMBOLGEN:  Macro variable MON resolves to 2
+SYMBOLGEN:  Macro variable I resolves to 1
+SYMBOLGEN:  Macro variable I resolves to 1
+SYMBOLGEN:  Macro variable I resolves to 1
+SYMBOLGEN:  Macro variable I resolves to 2
+SYMBOLGEN:  Macro variable I resolves to 2
+SYMBOLGEN:  Macro variable I resolves to 2
+NOTE: PROC SQL 
+
+NOTE: Macro variable PM = 10001
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Macro variable DT = 5876
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Macro variable DT125 = 5660
+NOTE: PROC SQL statement used.
+NOTE: DATA new
+
+
+NOTE: Read 20 rows from Dailystockdata.
+NOTE: Wrote new (10 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table new created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SORT data=new
+
+NOTE: Unlicensed mode - input limited to 100 observations.
+NOTE: Read 10 rows from new.
+NOTE: Wrote new (10 rows, 6 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC REG data=new
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS plot written: reg_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: reg_residual_histogram_panel.spec.json
+NOTE: ODS plot written: reg_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: reg_qq_plot.spec.json
+NOTE: ODS plot written: reg_cooksd.spec.json
+NOTE: ODS plot written: reg_fitplot.spec.json
+NOTE: PROC REG ODS Graphics generated.
+NOTE: OUTEST dataset alpha written with 1 observations.
+NOTE: DATA Beta
+
+
+NOTE: Read 1 rows from alpha.
+NOTE: Wrote Beta (1 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC APPEND base=final data=Beta
+
+NOTE: BASE data set does not exist. Creating /tmp/work/work/a9d710f5-5c7b-441b-8938-a9a3854ed9e6/final.avro with 1 observations from DATA= dataset.
+NOTE: 1 observations added to /tmp/work/work/a9d710f5-5c7b-441b-8938-a9a3854ed9e6/final.avro.
+NOTE: PROC SQL 
+
+NOTE: Macro variable PM = 10002
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Macro variable DT = 5876
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Macro variable DT125 = 5660
+NOTE: PROC SQL statement used.
+NOTE: DATA new
+
+
+NOTE: Read 20 rows from Dailystockdata.
+NOTE: Wrote new (10 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table new created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SORT data=new
+
+NOTE: Unlicensed mode - input limited to 100 observations.
+NOTE: Read 10 rows from new.
+NOTE: Wrote new (10 rows, 6 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC REG data=new
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS plot written: reg_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: reg_residual_histogram_panel.spec.json
+NOTE: ODS plot written: reg_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: reg_qq_plot.spec.json
+NOTE: ODS plot written: reg_cooksd.spec.json
+NOTE: ODS plot written: reg_fitplot.spec.json
+NOTE: PROC REG ODS Graphics generated.
+NOTE: OUTEST dataset alpha written with 1 observations.
+NOTE: DATA Beta
+
+
+NOTE: Read 1 rows from alpha.
+NOTE: Wrote Beta (1 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC APPEND base=final data=Beta
+
+NOTE: Appended 1 rows.
+NOTE: PROC PRINT data=final
+
+NOTE: PROC PRINT completed: 2 observations printed, 3 variables

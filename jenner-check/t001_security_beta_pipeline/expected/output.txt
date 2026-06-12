@@ -1,0 +1,16 @@
+                                      Estimated Market Betas by Security and Month                                      
+
+PERMNO   ENDMONTH   STAT          BETA
+10001   31JAN1976  PARMS  1.1827266238
+10002   31JAN1976  PARMS  2.2062812277
+10003   31JAN1976  PARMS  0.2769450393
+
+                                      Summary Statistics for Market Beta Estimates                                      
+
+                                                  The MEANS Procedure
+
+ Variable        N           Mean        Std Dev        Minimum        Maximum
+ -----------------------------------------------------------------------------
+ Beta            3      1.2219843      0.9652670      0.2769450      2.2062812
+ -----------------------------------------------------------------------------
+
