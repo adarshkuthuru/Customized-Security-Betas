@@ -1,0 +1,77 @@
+Jenner 0.1.0 (Unlicensed - limited to 100 observations)
+Get a license at https://jenneranalytics.com/license
+
+NOTE: Option OBS changed to 100.
+NOTE: DATA final
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote final (20 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Monthlyreturns
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: Read 20 rows from DATALINES.
+NOTE: Wrote Monthlyreturns (20 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ff1
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: Read 3 rows from DATALINES.
+NOTE: Wrote ff1 (3 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA final
+
+
+NOTE: Read 20 rows from final.
+NOTE: Wrote final (20 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=final
+
+NOTE: Unlicensed mode - input limited to 100 observations.
+NOTE: Read 20 rows from final.
+NOTE: Wrote final (20 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC RANK data=final out=Some("Beta_pf") groups=5
+
+
+NOTE: Read 20 rows from /tmp/work/work/7f39f5b7-3f54-4cd1-83a9-09aa4518f596/final.avro.
+NOTE: Wrote /tmp/work/work/7f39f5b7-3f54-4cd1-83a9-09aa4518f596/beta_pf.avro (20 rows, 5 columns).
+NOTE: PROC RANK elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA Beta_pf
+
+
+NOTE: Read 20 rows from Beta_pf.
+NOTE: Wrote Beta_pf (20 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table method1 created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table portbeta1 created.
+NOTE: PROC SQL statement used.
+NOTE: PROC PRINT data=method1
+
+NOTE: PROC PRINT completed: 10 observations printed, 3 variables
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_date1_rank_beta.spec.json
+NOTE: PROC FREQ statement used.
